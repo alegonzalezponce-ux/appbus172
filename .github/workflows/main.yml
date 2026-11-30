@@ -25,5 +25,3 @@ jobs:
         run: |
           gcloud auth print-access-token > /dev/null
           echo "Conexion correcta"
-          
-
