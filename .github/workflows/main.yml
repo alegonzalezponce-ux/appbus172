@@ -1,4 +1,3 @@
-
 name: Comprobar conexion Google Cloud
 
 on:
@@ -11,10 +10,8 @@ permissions:
 jobs:
   comprobar:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Autenticacion segura
         uses: google-github-actions/auth@v2
@@ -22,33 +19,11 @@ jobs:
           workload_identity_provider: projects/329483668043/locations/global/workloadIdentityPools/appbus172-github/providers/github-actions
           service_account: appbus172-hosting-deploy@appbus172-oficial-7e77a.iam.gserviceaccount.com
 
-      - name: Configurar Google Cloud
-        uses: google-github-actions/setup-gcloud@v2
+      - uses: google-github-actions/setup-gcloud@v2
 
       - name: Confirmar conexion
         run: |
           gcloud auth print-access-token > /dev/null
-          echo "Conexion segura Appbus172 correcta"
+          echo "Conexion correcta"
+          
 
-name: Comprobar conexion Google Cloud
-
-on:
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  id-token: write
-
-jobs:
-  comprobar:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Autenticacion segura
-        uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: projects/329483668043/locations/global/workloadIdentityPools/appbus172-github/providers/github-actions
-          service_account: firebase-adminsdk-fbsvc@appbus172-oficial-7e77a.iam.gserviceaccount.com
-
-      - name: Confirmar conexion
-        run: echo "Autenticacion completada correctamente"
-        
